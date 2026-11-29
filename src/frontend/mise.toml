@@ -1,0 +1,51 @@
+[tools]
+node = "22.21.1"
+
+[settings]
+node.corepack = true
+
+[tasks.install]
+description = "Install frontend dependencies"
+alias = "i"
+run = "pnpm install"
+
+[tasks.ci-install]
+description = "Install frontend dependencies for CI"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.dev]
+description = "Start the Vite dev server without Docker (pnpm dev)"
+run = "pnpm dev"
+
+[tasks.testable]
+description = "Start the testable module library without Docker"
+run = "pnpm testable"
+
+[tasks.lint]
+description = "Run ESLint"
+run = "pnpm eslint ."
+
+[tasks.lint-fix]
+description = "Run ESLint with auto-fix"
+run = "pnpm eslint . --fix"
+
+[tasks.format]
+description = "Run Prettier"
+run = "pnpm prettier --write ."
+
+[tasks.format-check]
+description = "Check formatting without changes"
+run = "pnpm prettier --check ."
+
+[tasks.typecheck]
+description = "Run TypeScript type checking"
+run = "pnpm tsc --noEmit"
+
+[tasks.test]
+description = "Run tests"
+run = "pnpm test"
+
+[tasks.code-check]
+description = "Run all quality checks (lint + format + types)"
+depends = ["lint", "format-check", "typecheck"]
+run = []

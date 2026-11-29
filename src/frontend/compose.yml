@@ -1,0 +1,45 @@
+# Local dev services, included by .config/docker-compose.yml. Paths are relative to this file.
+# Compose Watch (mise run dev): code is synced into the container and picked up by Vite's own
+# reload; a dependency change rebuilds the image, where dependencies are installed.
+x-frontend-watch: &frontend-watch
+  watch:
+    - action: sync
+      path: .
+      target: /app
+      ignore:
+        - node_modules/
+        - dist/
+        - package.json
+        - pnpm-lock.yaml
+        - pnpm-workspace.yaml
+    - action: rebuild
+      path: package.json
+    - action: rebuild
+      path: pnpm-lock.yaml
+    - action: rebuild
+      path: pnpm-workspace.yaml
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    platform: linux/amd64
+    environment:
+      - NODE_ENV=development
+    ports:
+      - "3000:3000"
+    depends_on:
+      - server
+    develop: *frontend-watch
+
+  testable:
+    build:
+      context: .
+      dockerfile: Dockerfile.testable
+    platform: linux/amd64
+    environment:
+      - NODE_ENV=testable
+    ports:
+      - "3001:3001"
+    develop: *frontend-watch

@@ -1,0 +1,16 @@
+# GUI git clients (VS Code, etc.) spawn hooks without the shell's PATH additions
+# that `mise activate` normally provides, so `pnpm` wouldn't resolve. Prepend
+# mise's shims dir explicitly instead of relying on the inherited PATH.
+pre-commit:
+  jobs:
+    - name: frontend-lint-staged
+      root: src/frontend/
+      run: PATH="$HOME/.local/share/mise/shims:$PATH" pnpm exec lint-staged
+
+    - name: frontend-test
+      root: src/frontend/
+      run: PATH="$HOME/.local/share/mise/shims:$PATH" pnpm test
+
+    - name: frontend-build
+      root: src/frontend/
+      run: PATH="$HOME/.local/share/mise/shims:$PATH" pnpm run build

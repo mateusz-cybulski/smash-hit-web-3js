@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+.git
+Dockerfile*
+.dockerignore
+.DS_Store
+*.log
+.env*

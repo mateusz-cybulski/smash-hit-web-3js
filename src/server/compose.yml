@@ -1,0 +1,30 @@
+# Local dev service, included by .config/docker-compose.yml. Paths are relative to this file.
+# Compose Watch (mise run dev): code is synced and reloaded by tsx watch; a dependency change
+# rebuilds the image.
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    platform: linux/amd64
+    environment:
+      - PORT=8080
+    ports:
+      - "8080:8080"
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          ignore:
+            - node_modules/
+            - dist/
+            - package.json
+            - pnpm-lock.yaml
+            - pnpm-workspace.yaml
+        - action: rebuild
+          path: package.json
+        - action: rebuild
+          path: pnpm-lock.yaml
+        - action: rebuild
+          path: pnpm-workspace.yaml
