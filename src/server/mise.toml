@@ -1,0 +1,13 @@
+[tools]
+node = "22.21.1"
+
+[settings]
+node.corepack = true
+
+[tasks.install]
+description = "Install server dependencies"
+run = "pnpm install"
+
+[tasks.dev]
+description = "Start the WebSocket server without Docker (tsx watch)"
+run = "pnpm dev"

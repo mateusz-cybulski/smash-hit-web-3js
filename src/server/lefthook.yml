@@ -1,0 +1,7 @@
+pre-commit:
+  jobs:
+    - name: server-typecheck
+      root: src/server/
+      run: |
+        git diff --cached --name-only --relative -- . | grep -qE '\.ts$' || exit 0
+        PATH="$HOME/.local/share/mise/shims:$PATH" pnpm exec tsc --noEmit
